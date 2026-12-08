@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_model1_treatment_anova",
+  "source_file": "models.sas",
+  "source_blob_sha": "aab0a7c41c51f78fe8ae57be76cdddb5c10c0e8c",
+  "source_commit": "97d23bd3547459780b7965c9f6d1bc1620600433",
+  "notes": "Data prep (DaysC) and Modele 1 (PROC MIXED, treatment ANOVA) from models.sas; PROC IMPORT of the SAS Studio path replaced by an inline sample of 94 rows (first 10 patients of sleepstudy_treat_miss.csv)."
+}
