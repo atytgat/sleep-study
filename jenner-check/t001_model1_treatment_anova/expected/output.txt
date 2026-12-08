@@ -1,0 +1,64 @@
+                                                        Modele 1                   02:49 Tuesday, December 8, 2026     1
+
+                                                  The Mixed Procedure
+                                                   Model Information           
+
+                                         Data Set                    WORK.SLEEP
+                                         Dependent Variable            Reaction
+                                         Covariance Structure          Diagonal
+                                         Estimation Method                   ML
+                                         Residual Variance Method       Profile
+                                         Fixed Effects SE Method    Model-Based
+                                         Degrees of Freedom Method     Residual
+
+                                                Class Level Information   
+
+                                             Class        Levels  Values  
+                                             ---------  --------  --------
+                                             treatment         2  A B     
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         1
+                                            Columns in X                  3
+                                            Columns in Z                  0
+                                            Subjects                      1
+                                            Max Obs per Subject          94
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            94
+                                       Number of Observations Used            94
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates            
+
+                                 Cov Parm  Estimate  Standard Error   Z Value    Pr > Z
+                                 --------  --------  --------------  --------  --------
+                                 Residual   2737.00          399.23      6.86    <.0001
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Log Likelihood           1010.7
+                                           AIC (Smaller is Better)     1016.7
+                                           AICC (Smaller is Better)    1017.0
+                                           BIC (Smaller is Better)     1024.4
+
+                                               Solution for Fixed Effects                                        
+
+       Effect     treatment  Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+       ---------  ---------  --------  --------------  --------  --------  --------  --------  --------  --------
+       Intercept               258.94          7.5512        92     34.29    <.0001      0.05    243.94    273.94
+       treatment  A           71.6918         10.7945        92      6.64    <.0001      0.05   50.2531   93.1306
+       treatment  B                 0               .         .         .         .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                   Effect       Num DF    Den DF   F Value    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   treatment         1        92     44.11    <.0001

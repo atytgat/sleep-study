@@ -1,0 +1,49 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* First 10 patients of sleepstudy_treat_miss.csv, inlined so the script is self-contained
+5             (replaces the PROC IMPORT of the SAS Studio path; the code below is unchanged). */
+6          DATA WORK.SLEEP;
+7          INPUT Reaction Days Subject :$3. age treatment :$1.;
+8          DATALINES;
+103        ;
+104        RUN;
+NOTE: DATA WORK.SLEEP
+
+NOTE: Processing inline DATALINES (94 lines)
+
+NOTE: The data set WORK.SLEEP has 94 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+105
+106        /* copy Days to use when Days is considered not categorial */
+107        DATA SLEEP;
+108        SET SLEEP;
+109        DaysC = put(Days,2.);
+110        RUN;
+NOTE: DATA WORK.SLEEP
+
+
+NOTE: There were 94 observations read from the data set WORK.SLEEP.
+NOTE: The data set WORK.SLEEP has 94 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+111
+112
+113
+114        /* Modèle 1 : ANOVA pour le traitement */
+115        ODS graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+116        PROC MIXED data = SLEEP method = ml covtest;
+117        title 'Modele 1';
+118        CLASS treatment;
+119        MODEL Reaction = treatment  / SOLUTION OUTP=previsions RESIDUAL CL;
+120        RUN;
+NOTE: PROC MIXED data=WORK.SLEEP
+
+NOTE: The data set WORK.PREVISIONS has 94 observations and 15 variables.
+121        ODS graphics off;
+NOTE: ODS Graphics is OFF.
